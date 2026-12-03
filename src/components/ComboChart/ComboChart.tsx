@@ -23,6 +23,7 @@ export interface ComboBarSeriesSpec {
   label: string;
   values: readonly number[];
   tone?: ChartSemanticTone;
+  itemColors?: readonly string[];
 }
 
 export interface ComboLineSeriesSpec {
@@ -41,6 +42,8 @@ export interface ComboChartProps {
   surface?: Surface;
   height?: number;
   showTooltip?: boolean;
+  barLabelPosition?: 'top' | 'insideBottom' | 'none';
+  showLineLabels?: boolean;
   barAxisLabel?: string;
   lineAxisLabel?: string;
   formatBarValue?: (value: number) => string;
@@ -58,6 +61,8 @@ export function ComboChart({
   surface,
   height,
   showTooltip = true,
+  barLabelPosition = 'top',
+  showLineLabels = true,
   barAxisLabel,
   lineAxisLabel,
   formatBarValue = (v) => String(v),
@@ -81,6 +86,7 @@ export function ComboChart({
       const echartsSeries: Array<BarSeriesOption | LineSeriesOption> = [];
 
       // Bars
+      const placeBarLabelOnTop = !isStacked && barLabelPosition === 'top';
       barSeries.forEach((spec, idx) => {
         const fill = resolveToneColor(
           chartTheme,
@@ -89,6 +95,8 @@ export function ComboChart({
         );
         const contrast = getContrastTextColor(fill, chartTheme.inkDark);
         const isTopStack = idx === barSeries.length - 1;
+        const showBarLabel =
+          barLabelPosition !== 'none' && (!isStacked || barSeries.length <= 2);
 
         echartsSeries.push({
           type: 'bar',
@@ -108,19 +116,29 @@ export function ComboChart({
           },
           emphasis: { focus: 'series' },
           label: {
-            show: !isStacked || barSeries.length <= 2,
-            position: isStacked ? 'inside' : 'insideBottom',
-            distance: isStacked ? 0 : 8,
-            color: contrast,
+            show: showBarLabel,
+            position: isStacked
+              ? 'inside'
+              : placeBarLabelOnTop
+                ? 'top'
+                : 'insideBottom',
+            distance: isStacked ? 0 : placeBarLabelOnTop ? 5 : 8,
+            color: placeBarLabelOnTop ? chartTheme.textPrimary : contrast,
             fontFamily: chartTheme.fontSans,
-            fontSize: 11.5,
+            fontSize: placeBarLabelOnTop ? 11 : 11.5,
             fontWeight: 700,
             formatter: (params: unknown) => {
               const val = Number((params as { value?: number }).value ?? 0);
+              if (placeBarLabelOnTop && val === 0) return '';
               return formatBarValue(val);
             },
           },
-          data: [...spec.values],
+          data: spec.itemColors
+            ? spec.values.map((v, i) => ({
+                value: v,
+                itemStyle: { color: spec.itemColors?.[i] ?? fill },
+              }))
+            : [...spec.values],
         });
       });
 
@@ -131,6 +149,11 @@ export function ComboChart({
           spec.tone ?? (idx === 0 ? 'primary' : 'tertiary'),
           idx,
         );
+        const lineLabelFormatter = (params: unknown) => {
+          const raw = (params as { value?: number | null }).value;
+          if (raw === null || raw === undefined) return '';
+          return fmtLine(raw);
+        };
         echartsSeries.push({
           type: 'line',
           name: spec.label,
@@ -148,26 +171,44 @@ export function ComboChart({
             borderWidth: 2,
           },
           label: {
-            show: true,
+            show: showLineLabels,
             position: 'top',
             distance: 8,
             color,
             fontFamily: chartTheme.fontSans,
             fontSize: 12,
             fontWeight: 700,
-            formatter: (params: unknown) => {
-              const raw = (params as { value?: number | null }).value;
-              if (raw === null || raw === undefined) return '';
-              return fmtLine(raw);
-            },
+            formatter: lineLabelFormatter,
           },
+          emphasis: !showLineLabels
+            ? {
+                label: {
+                  show: true,
+                  position: 'top',
+                  distance: 8,
+                  color,
+                  fontFamily: chartTheme.fontSans,
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  formatter: lineLabelFormatter,
+                },
+              }
+            : undefined,
           data: [...spec.values],
         });
       });
 
+      const allBarVals = barSeries.flatMap((s) => s.values);
+      const maxBarVal = allBarVals.length > 0 ? Math.max(...allBarVals, 0) : 0;
+      const barAxisMax =
+        placeBarLabelOnTop && maxBarVal > 0
+          ? Number((maxBarVal * 1.22).toPrecision(3))
+          : undefined;
+
       const yAxes: ConsultingChartOption['yAxis'] = [
         {
           type: 'value',
+          max: barAxisMax,
           name: barAxisLabel ?? '',
           nameLocation: 'end',
           nameGap: 14,
@@ -303,6 +344,7 @@ export function ComboChart({
     },
     [
       barAxisLabel,
+      barLabelPosition,
       barSeries,
       fmtLine,
       formatBarValue,
@@ -311,6 +353,7 @@ export function ComboChart({
       lineAxisLabel,
       lineSeries,
       periods,
+      showLineLabels,
       showTooltip,
     ],
   );

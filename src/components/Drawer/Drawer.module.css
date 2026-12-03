@@ -37,7 +37,7 @@
 }
 
 .size_lg {
-  width: 38rem;
+  width: min(48rem, 96vw);
 }
 
 .inlineSheet {

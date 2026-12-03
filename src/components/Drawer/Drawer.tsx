@@ -12,6 +12,7 @@ export interface DrawerProps {
   children: ReactNode;
   style?: DrawerStyle;
   size?: ControlSize;
+  width?: string;
   brand?: Brand;
   surface?: Surface;
   side?: 'right' | 'left';
@@ -28,6 +29,7 @@ export function Drawer({
   children,
   style = DrawerStyle.Standard,
   size = ControlSize.Md,
+  width,
   brand,
   surface,
   side = 'right',
@@ -39,6 +41,11 @@ export function Drawer({
   const theme = useResolvedTheme(brand, surface);
   const titleId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open || inline) return;
@@ -51,7 +58,7 @@ export function Drawer({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
       }
     };
 
@@ -62,7 +69,7 @@ export function Drawer({
       document.body.style.overflow = previousOverflow;
       previousFocused?.focus?.();
     };
-  }, [open, inline, onClose]);
+  }, [open, inline]);
 
   if (!open) return null;
 
@@ -72,6 +79,7 @@ export function Drawer({
       aria-modal={inline ? undefined : true}
       aria-labelledby={titleId}
       className={`${styles.sheet} ${styles[`style_${style}`]} ${styles[`size_${size}`]} ${inline ? styles.inlineSheet : styles[`side_${side}`]}`}
+      style={!inline && width ? { width } : undefined}
       data-brand={theme.brand}
       data-surface={theme.surface}
       data-style={style}

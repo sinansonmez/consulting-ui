@@ -23,7 +23,7 @@ export interface HeatmapCellSelection {
 export interface HeatmapChartProps {
   rows: readonly string[];
   columns: readonly string[];
-  values: readonly (readonly number[])[];
+  values: readonly (readonly (number | null)[])[];
   style?: HeatmapStyle;
   brand?: Brand;
   surface?: Surface;
@@ -33,6 +33,7 @@ export interface HeatmapChartProps {
   rowSummaryLabel?: string;
   rowSummaryMode?: 'average' | 'sum';
   formatValue?: (value: number) => string;
+  emptyCellLabel?: string;
   ariaLabel?: string;
   onSelectCell?: (selection: HeatmapCellSelection) => void;
 }
@@ -92,6 +93,7 @@ export function HeatmapChart({
   rowSummaryLabel,
   rowSummaryMode = 'average',
   formatValue = (v) => String(v),
+  emptyCellLabel = '—',
   ariaLabel = 'Matrix intensity heatmap chart',
   onSelectCell,
 }: HeatmapChartProps) {
@@ -101,27 +103,32 @@ export function HeatmapChart({
     rowSummaryLabel ?? (rowSummaryMode === 'sum' ? 'Total' : 'Avg');
 
   const { flatCells, minVal, maxVal, maxAbs, rowSummaries } = useMemo(() => {
-    const cells: Array<{ r: number; c: number; val: number }> = [];
+    const cells: Array<{ r: number; c: number; val: number | null }> = [];
     let lo = Infinity;
     let hi = -Infinity;
     let absMax = 0;
 
     rows.forEach((_, rIdx) => {
       columns.forEach((_, cIdx) => {
-        const val = values[rIdx]?.[cIdx] ?? 0;
+        const raw = values[rIdx]?.[cIdx];
+        const val = typeof raw === 'number' && Number.isFinite(raw) ? raw : null;
         cells.push({ r: rIdx, c: cIdx, val });
-        lo = Math.min(lo, val);
-        hi = Math.max(hi, val);
-        absMax = Math.max(absMax, Math.abs(val));
+        if (val !== null) {
+          lo = Math.min(lo, val);
+          hi = Math.max(hi, val);
+          absMax = Math.max(absMax, Math.abs(val));
+        }
       });
     });
 
-    const summaries = rows.map((_, rIdx) => {
-      const rowVals = columns.map((_, cIdx) => values[rIdx]?.[cIdx] ?? 0);
+    const summaries: Array<number | null> = rows.map((_, rIdx) => {
+      const rowVals = columns
+        .map((_, cIdx) => values[rIdx]?.[cIdx])
+        .filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+      if (rowVals.length === 0) return null;
       const total = rowVals.reduce((a, b) => a + b, 0);
       if (rowSummaryMode === 'sum') return Number(total.toFixed(1));
-      const avg = rowVals.length > 0 ? total / rowVals.length : 0;
-      return Number(avg.toFixed(1));
+      return Number((total / rowVals.length).toFixed(1));
     });
 
     return {
@@ -166,7 +173,9 @@ export function HeatmapChart({
           type: 'category',
           position: 'right',
           inverse: true,
-          data: rowSummaries.map((v) => formatValue(v)),
+          data: rowSummaries.map((v) =>
+            v === null ? emptyCellLabel : formatValue(v),
+          ),
           name: summaryHeader,
           nameLocation: 'start',
           nameGap: 10,
@@ -214,8 +223,17 @@ export function HeatmapChart({
           ...buildTooltipBase(chartTheme, showTooltip),
           trigger: 'item',
           formatter: (params: unknown) => {
-            const p = params as { value?: [number, number, number] };
+            const p = params as {
+              value?: [number, number, number];
+              data?: { isEmpty?: boolean };
+            };
             const [cIdx = 0, rIdx = 0, val = 0] = p.value ?? [];
+            if (p.data?.isEmpty) {
+              return `
+                <div style="font-weight:700;margin-bottom:3px;">${escapeHtml(rows[rIdx] ?? '')} · ${escapeHtml(columns[cIdx] ?? '')}</div>
+                <div style="opacity:0.8;">No data</div>
+              `;
+            }
             const cellColor = resolveCellColor(
               val,
               minVal,
@@ -258,6 +276,26 @@ export function HeatmapChart({
               },
             },
             data: flatCells.map((cell) => {
+              if (cell.val === null) {
+                return {
+                  value: [cell.c, cell.r, 0],
+                  isEmpty: true,
+                  itemStyle: {
+                    color: chartTheme.gridLine,
+                    borderColor: chartTheme.divider,
+                    borderWidth: 2,
+                    borderRadius: chartTheme.barRadius,
+                  },
+                  label: {
+                    show: true,
+                    color: chartTheme.textMuted,
+                    fontFamily: chartTheme.fontSans,
+                    fontSize: 12,
+                    fontWeight: 500,
+                    formatter: () => emptyCellLabel,
+                  },
+                };
+              }
               const fill = resolveCellColor(
                 cell.val,
                 minVal,
@@ -281,7 +319,7 @@ export function HeatmapChart({
                   fontFamily: chartTheme.fontSans,
                   fontSize: 12,
                   fontWeight: 700,
-                  formatter: () => formatValue(cell.val),
+                  formatter: () => formatValue(cell.val as number),
                 },
               };
             }),
@@ -293,6 +331,7 @@ export function HeatmapChart({
       ariaLabel,
       columns,
       displayRowSummary,
+      emptyCellLabel,
       flatCells,
       formatValue,
       maxAbs,
@@ -308,6 +347,8 @@ export function HeatmapChart({
 
   const handleElementClick = (event: ECElementEvent) => {
     if (!onSelectCell) return;
+    const dataObj = event.data as { isEmpty?: boolean } | undefined;
+    if (dataObj?.isEmpty) return;
     const tuple = (event.value as [number, number, number] | undefined) ?? null;
     if (!tuple) return;
     const [cIdx, rIdx, val] = tuple;

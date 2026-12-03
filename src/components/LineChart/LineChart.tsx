@@ -105,17 +105,21 @@ export function LineChart({
 
   const buildOption = useCallback(
     (chartTheme: ChartTheme): ConsultingChartOption => {
-      const maxEndLabelLen = Math.max(
+      const maxEndLineWidthChars = Math.max(
         10,
         ...series.map((s) => {
           const lastVal = [...s.values].reverse().find((v) => v !== null);
-          const vStr = lastVal !== undefined && lastVal !== null ? formatValue(lastVal) : '';
-          return s.label.length + vStr.length + 3;
+          const vStr =
+            lastVal !== undefined && lastVal !== null
+              ? formatValue(lastVal)
+              : '';
+          const combined = s.label.length + vStr.length + 3;
+          return combined > 20 ? Math.max(s.label.length, vStr.length) : combined;
         }),
       );
       const rightPad = isStackedArea
         ? 58
-        : Math.min(190, Math.max(108, maxEndLabelLen * 6.8 + 14));
+        : Math.min(230, Math.max(108, maxEndLineWidthChars * 7.2 + 20));
 
       const markArea =
         effectiveRegimes.length > 0
@@ -233,7 +237,11 @@ export function LineChart({
           distance: 10,
           formatter: (params: unknown) => {
             const val = Number((params as { value?: number }).value ?? 0);
-            return `{lbl|${spec.label}}  {val|${formatValue(val)}}`;
+            const vStr = formatValue(val);
+            const stackLines = spec.label.length + vStr.length + 3 > 20;
+            return stackLines
+              ? `{lbl|${spec.label}}\n{valStacked|${vStr}}`
+              : `{lbl|${spec.label}}  {val|${vStr}}`;
           },
           rich: {
             lbl: {
@@ -242,14 +250,23 @@ export function LineChart({
                 : chartTheme.textSecondary,
               fontFamily: chartTheme.fontSans,
               fontSize: 12,
+              lineHeight: 16,
               fontWeight: spec.emphasized ? 700 : 500,
             },
             val: {
               color,
               fontFamily: chartTheme.fontSans,
               fontSize: 12,
+              lineHeight: 16,
               fontWeight: 700,
               padding: [0, 0, 0, 4],
+            },
+            valStacked: {
+              color,
+              fontFamily: chartTheme.fontSans,
+              fontSize: 12,
+              lineHeight: 16,
+              fontWeight: 700,
             },
           },
         };

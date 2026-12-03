@@ -27,6 +27,7 @@ export enum BadgeStyle {
   Neutral = 'neutral',
   Outline = 'outline',
   Positive = 'positive',
+  Warning = 'warning',
   Negative = 'negative',
 }
 

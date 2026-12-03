@@ -9,6 +9,9 @@
   --mbb-shadow-popover: 0 12px 32px rgba(5, 28, 44, 0.14), 0 2px 6px rgba(5, 28, 44, 0.08);
   --mbb-positive-bg: #e7f6ee;
   --mbb-positive-text: #0f6b48;
+  --mbb-warning-bg: #fef3c7;
+  --mbb-warning-text: #92400e;
+  --mbb-warning-border: #f59e0b;
   --mbb-negative-bg: #fdecec;
   --mbb-negative-text: #b81414;
   --mbb-focus-width: 2px;
@@ -31,6 +34,9 @@
   --mbb-shadow-popover: 0 18px 40px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.35);
   --mbb-positive-bg: rgba(41, 186, 116, 0.18);
   --mbb-positive-text: #6de2a7;
+  --mbb-warning-bg: rgba(245, 158, 11, 0.2);
+  --mbb-warning-text: #fcd34d;
+  --mbb-warning-border: rgba(245, 158, 11, 0.45);
   --mbb-negative-bg: rgba(230, 32, 32, 0.2);
   --mbb-negative-text: #ff8080;
 }

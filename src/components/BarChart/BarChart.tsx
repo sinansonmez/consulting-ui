@@ -128,8 +128,17 @@ export function BarChart({
       const topPad =
         style === BarChartStyle.Grouped ? 38 : deltaColumnLabel ? 28 : 12;
 
+      const rawValues =
+        style === BarChartStyle.Grouped
+          ? orderedData.flatMap((d) => [...(d.values ?? [])])
+          : orderedData.map((d) => d.value ?? 0);
+      const minVal = Math.min(0, ...rawValues);
+      const maxVal = Math.max(0, ...rawValues);
+      const span = maxVal - minVal || 1;
+      const hasNegativeValues = minVal < 0;
+
       const markLineEntries: Array<Record<string, unknown>> = [];
-      if (style === BarChartStyle.Diverging) {
+      if (style === BarChartStyle.Diverging || hasNegativeValues) {
         markLineEntries.push({
           xAxis: 0,
           lineStyle: {
@@ -294,30 +303,34 @@ export function BarChart({
           markLine,
           data: orderedData.map((d) => {
             const val = d.value ?? 0;
+            const isNeg = val < 0;
             const fill = d.tone
               ? resolveToneColor(chartTheme, d.tone, 0)
-              : anyHighlighted
-                ? d.highlighted
-                  ? chartTheme.series[0]
-                  : chartTheme.neutral
-                : chartTheme.series[0];
+              : isNeg
+                ? chartTheme.negative
+                : anyHighlighted
+                  ? d.highlighted
+                    ? chartTheme.series[0]
+                    : chartTheme.neutral
+                  : chartTheme.series[0];
             return {
               value: val,
               itemStyle: {
                 color: fill,
-                borderRadius: [0, r, r, 0],
+                borderRadius: isNeg ? [r, 0, 0, r] : [0, r, r, 0],
               },
               label: {
                 show: true,
-                position: 'right',
+                position: isNeg ? 'left' : 'right',
                 distance: 8,
-                color:
-                  anyHighlighted && !d.highlighted
+                color: isNeg
+                  ? chartTheme.negative
+                  : anyHighlighted && !d.highlighted
                     ? chartTheme.textSecondary
                     : chartTheme.textPrimary,
                 fontFamily: chartTheme.fontSans,
                 fontSize: 12,
-                fontWeight: d.highlighted || !anyHighlighted ? 700 : 600,
+                fontWeight: isNeg || d.highlighted || !anyHighlighted ? 700 : 600,
                 formatter: () => formatValue(val),
               },
             };
@@ -325,15 +338,7 @@ export function BarChart({
         });
       }
 
-      const rawValues =
-        style === BarChartStyle.Grouped
-          ? orderedData.flatMap((d) => [...(d.values ?? [])])
-          : orderedData.map((d) => d.value ?? 0);
-      const minVal = Math.min(0, ...rawValues);
-      const maxVal = Math.max(0, ...rawValues);
-      const span = maxVal - minVal || 1;
-
-      let xMin = 0;
+      let xMin = hasNegativeValues ? minVal - span * 0.24 : 0;
       let xMax = maxVal + span * (hasDeltaColumn ? 0.34 : 0.22);
       if (style === BarChartStyle.Diverging) {
         const absMax = Math.max(Math.abs(minVal), Math.abs(maxVal), 1);

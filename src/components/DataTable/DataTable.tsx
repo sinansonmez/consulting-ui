@@ -32,6 +32,7 @@ export interface DataTableProps<T extends DataTableRow> {
   summaryRow?: Partial<Record<keyof T & string, ReactNode>>;
   sortState?: DataTableSortState | null;
   onSortChange?: (next: DataTableSortState | null) => void;
+  manualSort?: boolean;
   emptyMessage?: string;
 }
 
@@ -70,6 +71,7 @@ export function DataTable<T extends DataTableRow>({
   summaryRow,
   sortState,
   onSortChange,
+  manualSort = false,
   emptyMessage = 'No matching records available.',
 }: DataTableProps<T>) {
   const theme = useResolvedTheme(brand, surface);
@@ -95,13 +97,13 @@ export function DataTable<T extends DataTableRow>({
   };
 
   const sortedRows = useMemo(() => {
-    if (!activeSort) return rows;
+    if (manualSort || !activeSort) return rows;
     const { key, direction } = activeSort;
     const factor = direction === 'asc' ? 1 : -1;
     return [...rows].sort(
       (a, b) => compareValues(a[key as keyof T], b[key as keyof T]) * factor,
     );
-  }, [rows, activeSort]);
+  }, [rows, activeSort, manualSort]);
 
   return (
     <div

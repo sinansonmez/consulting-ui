@@ -2,6 +2,9 @@
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
   border-radius: var(--mbb-radius-card);
   font-family: var(--mbb-font-sans);
   color: var(--mbb-text-primary);
@@ -9,9 +12,10 @@
 
 .headerRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.35rem 0.75rem;
 }
 
 .label {
@@ -25,12 +29,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  max-width: 100%;
   font-size: 0.75rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   padding: 0.18rem 0.5rem;
   border-radius: var(--mbb-radius-badge);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .deltaUp {
@@ -55,6 +60,9 @@
   font-variant-numeric: tabular-nums;
   line-height: 1.05;
   color: var(--mbb-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .caption {
@@ -97,7 +105,7 @@
 }
 
 .style_hero .figure {
-  font-size: clamp(2.1rem, 3.5vw, 2.85rem);
+  font-size: clamp(1.55rem, 2.2vw, 2.45rem);
 }
 
 .style_hero[data-brand='mckinsey'] .figure {
