@@ -1,0 +1,91 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-family: var(--mbb-font-sans);
+  color: var(--mbb-text-primary);
+}
+
+@media (min-width: 640px) {
+  .root {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mbb-accent);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--mbb-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--mbb-display-weight);
+  letter-spacing: var(--mbb-display-tracking);
+  line-height: 1.25;
+  color: var(--mbb-text-primary);
+}
+
+.subtitle {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--mbb-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+   RULED — Top heavy editorial rule (MBB section break)
+   ============================================================================ */
+.style_ruled {
+  padding-top: 1rem;
+  padding-bottom: 0.75rem;
+  border-top: var(--mbb-rule-heavy) solid var(--mbb-border-strong);
+}
+
+.style_ruled[data-brand='bain'] {
+  border-top-color: var(--mbb-accent);
+}
+
+/* ============================================================================
+   ACCENT — Left brand bar framing
+   ============================================================================ */
+.style_accent {
+  padding-left: 0.9rem;
+  padding-block: 0.2rem;
+  border-left: 3.5px solid var(--mbb-accent);
+}
+
+/* ============================================================================
+   MINIMAL — Subtle bottom hairline
+   ============================================================================ */
+.style_minimal {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--mbb-border);
+}

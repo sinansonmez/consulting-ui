@@ -104,7 +104,7 @@ export function App() {
                 { id: 'report', label: 'Interactive 2026 Strategy Report' },
                 { id: 'charts', label: 'Charts Gallery', count: 12 },
                 { id: 'simulator', label: 'Diagnostic & Frameworks Simulator' },
-                { id: 'lab', label: 'Tri-Brand Side-by-Side Lab', count: 31 },
+                { id: 'lab', label: 'Tri-Brand Side-by-Side Lab', count: 36 },
               ]}
             />
           </div>
@@ -128,7 +128,7 @@ export function App() {
         <footer className={styles.footer}>
           <div className={styles.footerInner}>
             <p className={styles.disclaimer}>
-              <strong>consulting-ui</strong> is an independent, open-source React 19 + TypeScript design-system library (31 components). It is not affiliated with, sponsored by, or endorsed by McKinsey &amp; Company, Boston Consulting Group, or Bain &amp; Company. All metrics shown are illustrative benchmark datasets.
+              <strong>consulting-ui</strong> is an independent, open-source React 19 + TypeScript design-system library (36 components). It is not affiliated with, sponsored by, or endorsed by McKinsey &amp; Company, Boston Consulting Group, or Bain &amp; Company. All metrics shown are illustrative benchmark datasets.
             </p>
             <div className={styles.footerLinks}>
               <a

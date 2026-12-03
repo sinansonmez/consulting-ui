@@ -35,6 +35,11 @@ export {
   BubbleChartStyle,
   HeatmapStyle,
   SlopeChartStyle,
+  PageMastheadStyle,
+  SectionHeaderStyle,
+  CheckboxStyle,
+  SwitchStyle,
+  DialogStyle,
 } from './theme/enums';
 
 export {
@@ -115,6 +120,17 @@ export {
   type SegmentedOption,
 } from './components/SegmentedControl/SegmentedControl';
 export { Drawer, type DrawerProps } from './components/Drawer/Drawer';
+export { Dialog, type DialogProps } from './components/Dialog/Dialog';
+export {
+  PageMasthead,
+  type PageMastheadProps,
+} from './components/PageMasthead/PageMasthead';
+export {
+  SectionHeader,
+  type SectionHeaderProps,
+} from './components/SectionHeader/SectionHeader';
+export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox';
+export { Switch, type SwitchProps } from './components/Switch/Switch';
 export {
   BarChart,
   type BarChartProps,

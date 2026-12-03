@@ -25,6 +25,7 @@ export interface SelectProps {
   onChange?: (nextValue: string) => void;
   disabled?: boolean;
   id?: string;
+  ariaLabel?: string;
 }
 
 export function Select({
@@ -40,6 +41,7 @@ export function Select({
   onChange,
   disabled = false,
   id,
+  ariaLabel,
 }: SelectProps) {
   const theme = useResolvedTheme(brand, surface);
   const generatedId = useId();
@@ -183,7 +185,8 @@ export function Select({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}
-        aria-labelledby={label ? `${labelId} ${baseId}` : undefined}
+        aria-label={ariaLabel}
+        aria-labelledby={!ariaLabel && label ? `${labelId} ${baseId}` : undefined}
         aria-activedescendant={activeOptionId}
         disabled={disabled}
         className={`${styles.trigger} ${styles[`style_${style}`]} ${styles[`size_${size}`]} ${open ? styles.open : ''}`}
@@ -209,7 +212,8 @@ export function Select({
         <ul
           id={listboxId}
           role="listbox"
-          aria-labelledby={label ? labelId : baseId}
+          aria-label={!label ? ariaLabel : undefined}
+          aria-labelledby={label ? labelId : ariaLabel ? undefined : baseId}
           className={styles.menu}
         >
           {options.map((option, index) => {

@@ -259,12 +259,12 @@ describe('Live TSX snippet builders (Charts Gallery 12 & Tri-Brand Lab 31)', () 
     expect(waterfallSnippet).not.toContain('value: 0');
   });
 
-  it('buildQuickStartSnippet and buildLabSectionSnippet cover Quick Start + all 31 Lab components reactively', () => {
+  it('buildQuickStartSnippet and buildLabSectionSnippet cover Quick Start + all 36 Lab components reactively', () => {
     const quickStart = buildQuickStartSnippet(Brand.Bain, Surface.Dark);
     expect(quickStart).toContain('<BrandProvider brand={Brand.Bain} surface={Surface.Dark}>');
     expect(quickStart).not.toContain('value: 0');
 
-    for (let num = 1; num <= 31; num++) {
+    for (let num = 1; num <= 36; num++) {
       const snippet = buildLabSectionSnippet(num, Brand.BCG, Surface.Light);
       expect(snippet).toContain("from 'consulting-ui'");
       expect(snippet).toContain('Brand.BCG');

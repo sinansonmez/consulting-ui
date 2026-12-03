@@ -15,6 +15,8 @@ import {
   ButtonStyle,
   Callout,
   CalloutStyle,
+  Checkbox,
+  CheckboxStyle,
   ChevronFlow,
   ChevronFlowStyle,
   ComboChart,
@@ -22,6 +24,8 @@ import {
   ControlSize,
   DataTable,
   DataTableStyle,
+  Dialog,
+  DialogStyle,
   Drawer,
   DrawerStyle,
   DumbbellChart,
@@ -46,10 +50,14 @@ import {
   MatrixStyle,
   MetricCard,
   MetricCardStyle,
+  PageMasthead,
+  PageMastheadStyle,
   PullQuote,
   PullQuoteStyle,
   SankeyChart,
   SankeyStyle,
+  SectionHeader,
+  SectionHeaderStyle,
   SegmentedControl,
   SegmentedControlStyle,
   Select,
@@ -60,6 +68,8 @@ import {
   SlopeChartStyle,
   StackedBarChart,
   StackedBarStyle,
+  Switch,
+  SwitchStyle,
   Tabs,
   TabsStyle,
   WaterfallChart,
@@ -140,6 +150,9 @@ const LAB_SECTIONS: readonly LabSectionSpec[] = [
           <Button brand={brand} style={ButtonStyle.Quiet} size={ControlSize.Sm}>
             Quiet reset
           </Button>
+          <Button brand={brand} style={ButtonStyle.Danger} size={ControlSize.Sm}>
+            Delete scenario
+          </Button>
           <Button brand={brand} style={ButtonStyle.Primary} size={ControlSize.Sm} loading>
             Exporting
           </Button>
@@ -157,6 +170,8 @@ const LAB_SECTIONS: readonly LabSectionSpec[] = [
         <Badge brand={brand} style={BadgeStyle.Neutral}>EMEA</Badge>
         <Badge brand={brand} style={BadgeStyle.Outline}>2026</Badge>
         <Badge brand={brand} style={BadgeStyle.Positive}>+14.2%</Badge>
+        <Badge brand={brand} style={BadgeStyle.Warning}>Watch</Badge>
+        <Badge brand={brand} style={BadgeStyle.Caution}>Caution</Badge>
         <Badge brand={brand} style={BadgeStyle.Negative}>-3.1 pp</Badge>
       </div>
     ),
@@ -792,6 +807,127 @@ const LAB_SECTIONS: readonly LabSectionSpec[] = [
           { id: 's3', label: 'Retail', values: [38, 19] },
         ]}
       />
+    ),
+  },
+  {
+    number: 32,
+    title: 'PageMasthead — PageMastheadStyle enum (Editorial / Inverse / Minimal)',
+    category: 'editorial',
+    renderFirm: (brand) => (
+      <PageMasthead
+        brand={brand}
+        style={PageMastheadStyle.Inverse}
+        eyebrow="Executive Brief"
+        title="Global Portfolio Strategy"
+        subtitle="Cross-regional yield underwriting and scenario benchmarking."
+        actions={
+          <Button brand={brand} style={ButtonStyle.Primary} size={ControlSize.Sm}>
+            Export
+          </Button>
+        }
+      />
+    ),
+  },
+  {
+    number: 33,
+    title: 'SectionHeader — SectionHeaderStyle enum (Ruled / Accent / Minimal)',
+    category: 'editorial',
+    renderFirm: (brand) => (
+      <div className={styles.stack}>
+        <SectionHeader
+          brand={brand}
+          style={SectionHeaderStyle.Ruled}
+          eyebrow="Section 01"
+          title="Amortization & Cash Flow"
+          subtitle={
+            <>
+              <Badge brand={brand} style={BadgeStyle.Warning} size={ControlSize.Sm}>
+                Pre-Closing
+              </Badge>
+              <span>Target close: Q4 2026</span>
+            </>
+          }
+        />
+        <SectionHeader
+          brand={brand}
+          style={SectionHeaderStyle.Accent}
+          title="Sensitivity Assumptions"
+          subtitle="Stress-tested across rate and occupancy bands."
+        />
+      </div>
+    ),
+  },
+  {
+    number: 34,
+    title: 'Checkbox — CheckboxStyle enum (Standard / Card)',
+    category: 'controls',
+    renderFirm: (brand) => (
+      <div className={styles.stack}>
+        <Checkbox
+          brand={brand}
+          style={CheckboxStyle.Standard}
+          label="Include operating reserve"
+          description="Deduct 5% of gross revenue for capital maintenance."
+          defaultChecked
+        />
+        <Checkbox
+          brand={brand}
+          style={CheckboxStyle.Card}
+          label="Self-managed operations"
+          description="Waives 20% third-party management fee."
+        />
+      </div>
+    ),
+  },
+  {
+    number: 35,
+    title: 'Switch — SwitchStyle enum (Standard / Compact)',
+    category: 'controls',
+    renderFirm: (brand) => (
+      <div className={styles.stack}>
+        <Switch
+          brand={brand}
+          style={SwitchStyle.Standard}
+          label="Live market comps"
+          description="Override baseline ADR with external benchmark feed."
+          defaultChecked
+        />
+        <Switch
+          brand={brand}
+          style={SwitchStyle.Compact}
+          size={ControlSize.Sm}
+          label="Include closing costs"
+        />
+      </div>
+    ),
+  },
+  {
+    number: 36,
+    title: 'Dialog (inline preview) — DialogStyle enum (Standard / AccentHeader / Danger)',
+    category: 'editorial',
+    renderFirm: (brand) => (
+      <Dialog
+        open
+        inline
+        onClose={() => {}}
+        brand={brand}
+        style={DialogStyle.Danger}
+        eyebrow="Confirmation Required"
+        title="Delete saved scenario?"
+        subtitle="All linked cashflow projections will be removed."
+        footer={
+          <>
+            <Button brand={brand} style={ButtonStyle.Quiet} size={ControlSize.Sm}>
+              Cancel
+            </Button>
+            <Button brand={brand} style={ButtonStyle.Danger} size={ControlSize.Sm}>
+              Delete
+            </Button>
+          </>
+        }
+      >
+        <p>Centered modal portal with Escape/backdrop dismissal, scroll lock, and focus restoration.</p>
+      </Dialog>
     ),
   },
 ];

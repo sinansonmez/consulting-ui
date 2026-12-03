@@ -11,6 +11,7 @@ export interface BadgeProps {
   brand?: Brand;
   surface?: Surface;
   showDeltaIcon?: boolean;
+  title?: string;
 }
 
 export function Badge({
@@ -20,6 +21,7 @@ export function Badge({
   brand,
   surface,
   showDeltaIcon,
+  title,
 }: BadgeProps) {
   const theme = useResolvedTheme(brand, surface);
   const showDelta =
@@ -32,6 +34,7 @@ export function Badge({
       data-brand={theme.brand}
       data-surface={theme.surface}
       data-style={style}
+      title={title}
     >
       {showDelta && style === BadgeStyle.Positive && (
         <DeltaGlyph direction="up" />

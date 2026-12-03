@@ -20,6 +20,7 @@ export enum ButtonStyle {
   Secondary = 'secondary',
   Editorial = 'editorial',
   Quiet = 'quiet',
+  Danger = 'danger',
 }
 
 export enum BadgeStyle {
@@ -28,6 +29,7 @@ export enum BadgeStyle {
   Outline = 'outline',
   Positive = 'positive',
   Warning = 'warning',
+  Caution = 'caution',
   Negative = 'negative',
 }
 
@@ -203,4 +205,32 @@ export enum SlopeChartStyle {
   BeforeAfter = 'before-after',
   RankShift = 'rank-shift',
   Indexed = 'indexed',
+}
+
+export enum PageMastheadStyle {
+  Editorial = 'editorial',
+  Inverse = 'inverse',
+  Minimal = 'minimal',
+}
+
+export enum SectionHeaderStyle {
+  Ruled = 'ruled',
+  Minimal = 'minimal',
+  Accent = 'accent',
+}
+
+export enum CheckboxStyle {
+  Standard = 'standard',
+  Card = 'card',
+}
+
+export enum SwitchStyle {
+  Standard = 'standard',
+  Compact = 'compact',
+}
+
+export enum DialogStyle {
+  Standard = 'standard',
+  AccentHeader = 'accent-header',
+  Danger = 'danger',
 }

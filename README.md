@@ -4,11 +4,11 @@
 [![Live Showcase](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-2251FF?style=flat-square)](https://sinansonmez.github.io/consulting-ui/)
 [![React 19](https://img.shields.io/badge/React-19-051C2C?style=flat-square)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-051C2C?style=flat-square)](https://www.typescriptlang.org/)
-[![Apache ECharts SVG](https://img.shields.io/badge/Charts-12%20ECharts%20SVG-CC0000?style=flat-square)](#complete-31-component-catalog)
+[![Apache ECharts SVG](https://img.shields.io/badge/Charts-12%20ECharts%20SVG-CC0000?style=flat-square)](#complete-36-component-catalog)
 [![npm Provenance](https://img.shields.io/badge/npm-Trusted%20Publishing%20OIDC-147B58?style=flat-square)](#automated-npm-publishing-oidc)
 [![License: MIT](https://img.shields.io/badge/License-MIT-222222?style=flat-square)](./LICENSE)
 
-**`consulting-ui`** is a **React 19 + TypeScript UI, consulting-framework, and data-visualization component library (31 components · 12 ECharts SVG charts)** engineered for strategy consulting digital reports, executive slide briefings, interactive ROI/maturity simulators, and analytical client dashboards—inspired by the distinctive visual design languages of **McKinsey & Company**, **Boston Consulting Group (BCG)**, and **Bain & Company**.
+**`consulting-ui`** is a **React 19 + TypeScript UI, consulting-framework, and data-visualization component library (36 components · 12 ECharts SVG charts)** engineered for strategy consulting digital reports, executive slide briefings, interactive ROI/maturity simulators, and analytical client dashboards—inspired by the distinctive visual design languages of **McKinsey & Company**, **Boston Consulting Group (BCG)**, and **Bain & Company**.
 
 Switch a single `<BrandProvider>` (or override `brand` on any individual component) to transform **color palettes, display/body typography, corner geometry, accent rules, directional CTA motifs, and Light / Executive Dark surfaces** without changing component code.
 
@@ -113,7 +113,7 @@ export function ValueCreationBrief() {
 
 ---
 
-## Complete 31-Component Catalog
+## Complete 36-Component Catalog
 
 ### Publication-Grade Consulting Charts (12 · Apache ECharts SVG)
 
@@ -132,27 +132,32 @@ export function ValueCreationBrief() {
 | 30 | **`HeatmapChart`** | `HeatmapStyle`: `Sequential` · `Diverging` · `Scorecard` | Industry × Function value matrices and risk/maturity scorecards with per-cell contrast-aware numerals and optional right-hand row summary column |
 | 31 | **`SlopeChart`** | `SlopeChartStyle`: `BeforeAfter` · `RankShift` · `Indexed` | Direct-labeled 2-period slope graphs, multi-period inverted rank bump charts (`#1` at top), and explicit right-edge delta shifts |
 
-### Interactive Controls (7)
+### Interactive Controls (9)
 
 | # | Component | `style` Enum Variants | Key Capabilities |
 | :-: | :--- | :--- | :--- |
-| 1 | **`Button`** | `ButtonStyle`: `Primary` · `Secondary` · `Editorial` · `Quiet` | Brand-distinct geometry & arrow/chevron motifs, `loading` (`aria-busy`), `ControlSize`, `fullWidth` |
-| 2 | **`Badge`** | `BadgeStyle`: `Accent` · `Neutral` · `Outline` · `Positive` · `Negative` | Automatic delta triangles (`up`/`down`) and `tabular-nums` for KPI deltas & practice tags |
-| 3 | **`Input`** | `InputStyle`: `Standard` · `Underline` · `Filled` | Controlled + uncontrolled, `searchable`, `clearable`, `prefix`/`suffix`, accessible `error` alerts |
-| 4 | **`Select`** | `SelectStyle`: `Standard` · `Underline` · `Compact` | Custom brand-styled ARIA `combobox`/`listbox` with full keyboard navigation (`↑/↓/Home/End/Enter/Esc`) |
+| 1 | **`Button`** | `ButtonStyle`: `Primary` · `Secondary` · `Editorial` · `Quiet` · `Danger` | Brand-distinct geometry & arrow/chevron motifs, destructive danger variant, `loading` (`aria-busy`), `ControlSize`, `fullWidth` |
+| 2 | **`Badge`** | `BadgeStyle`: `Accent` · `Neutral` · `Outline` · `Positive` · `Warning` · `Caution` · `Negative` | 5-tier RAG semantic colors, automatic delta triangles (`up`/`down`), native `title` tooltip, `tabular-nums` |
+| 3 | **`Input`** | `InputStyle`: `Standard` · `Underline` · `Filled` | Controlled + uncontrolled, `text`/`search`/`email`/`number`/`date`/`month`, `min`/`max`/`step`, `searchable`, `clearable`, `prefix`/`suffix`, `error` alerts |
+| 4 | **`Select`** | `SelectStyle`: `Standard` · `Underline` · `Compact` | Custom brand-styled ARIA `combobox`/`listbox` with `ariaLabel` and full keyboard navigation (`↑/↓/Home/End/Enter/Esc`) |
 | 5 | **`Tabs`** | `TabsStyle`: `Underline` · `Segmented` · `Minimal` | WAI-ARIA `tablist`/`tabpanel` with roving arrow-key focus and optional item counts |
 | 18 | **`Slider`** | `SliderStyle`: `Standard` · `Stepped` · `Minimal` | Brand-shaped thumb, live `tabular-nums` readout, optional `benchmarkValue` reference tick |
 | 19 | **`SegmentedControl`** | `SegmentedControlStyle`: `Filled` · `Outline` · `Subtle` | WAI-ARIA `radiogroup` roving arrow focus for scenario, currency, and horizon toggles |
+| 34 | **`Checkbox`** | `CheckboxStyle`: `Standard` · `Card` | Controlled/uncontrolled checkbox with `description`, `indeterminate`, sizes, and selectable card variant |
+| 35 | **`Switch`** | `SwitchStyle`: `Standard` · `Compact` | Accessible `role="switch"` toggle with brand-specific radii (`0px` / pill / `2px`) and toolbar compact mode |
 
-### Editorial & Report Modules (5)
+### Editorial & Report Modules (8)
 
 | # | Component | `style` Enum Variants | Key Capabilities |
 | :-: | :--- | :--- | :--- |
 | 6 | **`Callout`** | `CalloutStyle`: `Executive` · `Methodology` · `Highlight` | Firm-specific executive takeaway framing (McKinsey blue top rule, BCG forest block, Bain crimson left rule) |
-| 10 | **`Accordion`** | `AccordionStyle`: `Bordered` · `Separated` · `Minimal` | Single- or multi-expand collapsible sections for report methodology, demographics, and footnotes |
+| 10 | **`Accordion`** | `AccordionStyle`: `Bordered` · `Separated` · `Minimal` | Single- or multi-expand collapsible sections with rich `ReactNode` titles/metadata for methodology and footnotes |
 | 16 | **`PullQuote`** | `PullQuoteStyle`: `Editorial` · `Centered` · `Compact` | Oversized brand quotation mark / forest card / crimson rule with speaker, role, and organization |
 | 17 | **`InsightCard`** | `InsightCardStyle`: `Editorial` · `Bordered` · `Featured` | Publication / PDF report teaser card with router-agnostic `href` link or `onAction` trigger |
-| 20 | **`Drawer`** | `DrawerStyle`: `Standard` · `AccentHeader` · `Floating` | Accessible slide-over `dialog` (`Escape`/backdrop close, scroll lock, focus restore) + `inline` preview mode |
+| 20 | **`Drawer`** | `DrawerStyle`: `Standard` · `AccentHeader` · `Floating` | Accessible slide-over `dialog` (`width`, `Escape`/backdrop close, scroll lock, focus restore) + `inline` preview mode |
+| 32 | **`PageMasthead`** | `PageMastheadStyle`: `Editorial` · `Inverse` · `Minimal` | Executive page header band with eyebrow, display title, `ReactNode` subtitle, and actions slot |
+| 33 | **`SectionHeader`** | `SectionHeaderStyle`: `Ruled` · `Accent` · `Minimal` | Editorial section divider with eyebrow, heading, flexible `ReactNode` subtitle, and right-aligned actions |
+| 36 | **`Dialog`** | `DialogStyle`: `Standard` · `AccentHeader` · `Danger` | Centered modal portal dialog (`width`, `size`, `footer`, Escape/backdrop dismissal, scroll lock, focus restore) + `inline` preview |
 
 ### Consulting Frameworks & Data Exhibits (7)
 
@@ -160,7 +165,7 @@ export function ValueCreationBrief() {
 | :-: | :--- | :--- | :--- |
 | 7 | **`MetricCard`** | `MetricCardStyle`: `Hero` · `Compact` · `Split` | Oversized `tabular-nums` KPI display, trend delta badge, benchmark comparison, and source line |
 | 8 | **`ExhibitFrame`** | `ExhibitStyle`: `Editorial` · `Card` · `AccentHeader` | Numbered consulting exhibit wrapper (`Exhibit N`, action title, `unitLabel`, `controls` slot, numbered `footnotes`, `Note`, `Source`, and `attribution`) |
-| 9 | **`DataTable`** | `DataTableStyle`: `Editorial` · `Zebra` · `Compact` | Declarative `columns` + `rows` + pinned `summaryRow`, highlighted target rows, numeric-aware sorting (`aria-sort`) |
+| 9 | **`DataTable`** | `DataTableStyle`: `Editorial` · `Zebra` · `Compact` | Declarative `columns` (`left`/`center`/`right`), `rows`, `onRowClick`, expandable detail rows (`renderExpandedRow`), `summaryRow`, `manualSort`, and locale-safe EU/US numeric sorting (`aria-sort`) |
 | 11 | **`HarveyBall`** | `HarveyBallStyle`: `Solid` · `Ring` · `Minimal` | Discrete `0 | 25 | 50 | 75 | 100` qualitative capability ideogram for matrices and comparison tables |
 | 13 | **`Matrix2x2`** | `MatrixStyle`: `Quadrant` · `Minimal` · `Card` | 4-quadrant strategic grid with `0–100` coordinates and keyboard-selectable plotted points |
 | 14 | **`ChevronFlow`** | `ChevronFlowStyle`: `Interlocking` · `Cards` · `Minimal` | Sequential transformation roadmap (sharp interlocking chevrons on McKinsey/Bain, capsules on BCG) |
@@ -188,7 +193,7 @@ npm install
 # Run 4-view interactive Showcase locally
 npm run dev
 
-# Run Vitest + Testing Library suite across all 31 components
+# Run Vitest + Testing Library suite across all 36 components
 npm test
 
 # Typecheck, lint, and build library + GitHub Pages showcase

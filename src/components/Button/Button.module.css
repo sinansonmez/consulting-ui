@@ -194,6 +194,28 @@
   color: var(--mbb-text-primary);
 }
 
+/* ============================================================================
+   DANGER — Destructive confirmation / removal actions
+   ============================================================================ */
+.style_danger {
+  background-color: var(--mbb-danger);
+  color: var(--mbb-text-on-danger);
+  border-color: var(--mbb-danger);
+}
+
+.style_danger:hover:not(:disabled) {
+  background-color: var(--mbb-danger-hover);
+  border-color: var(--mbb-danger-hover);
+}
+
+.style_danger[data-brand='bcg'] {
+  padding-inline: 1.55rem;
+}
+
+.style_danger[data-brand='bain'] {
+  letter-spacing: 0.015em;
+}
+
 /* Arrow & Loading Spinner */
 .arrowSlot {
   display: inline-flex;

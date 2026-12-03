@@ -43,6 +43,7 @@ const LAB_SNIPPET_BODIES: Readonly<Record<number, string>> = {
 <Button style={ButtonStyle.Secondary}>Secondary outline</Button>
 <Button style={ButtonStyle.Editorial}>Read full report</Button>
 <Button style={ButtonStyle.Quiet} size={ControlSize.Sm}>Quiet reset</Button>
+<Button style={ButtonStyle.Danger} size={ControlSize.Sm}>Delete scenario</Button>
 <Button style={ButtonStyle.Primary} size={ControlSize.Sm} loading>Exporting</Button>`,
 
   2: `import { Badge, BadgeStyle } from 'consulting-ui';
@@ -51,6 +52,8 @@ const LAB_SNIPPET_BODIES: Readonly<Record<number, string>> = {
 <Badge style={BadgeStyle.Neutral}>EMEA</Badge>
 <Badge style={BadgeStyle.Outline}>2026</Badge>
 <Badge style={BadgeStyle.Positive}>+14.2%</Badge>
+<Badge style={BadgeStyle.Warning}>Watch</Badge>
+<Badge style={BadgeStyle.Caution}>Caution</Badge>
 <Badge style={BadgeStyle.Negative}>-3.1 pp</Badge>`,
 
   3: `import { ControlSize, Input, InputStyle } from 'consulting-ui';
@@ -530,6 +533,88 @@ export function InitiativeDrawer() {
     { id: 's3', label: 'Retail', values: [38, 19] },
   ]}
 />`,
+
+  32: `import { Button, ButtonStyle, ControlSize, PageMasthead, PageMastheadStyle } from 'consulting-ui';
+
+<PageMasthead
+  style={PageMastheadStyle.Inverse}
+  eyebrow="Executive Brief"
+  title="Global Portfolio Strategy"
+  subtitle="Cross-regional yield underwriting and scenario benchmarking."
+  actions={<Button style={ButtonStyle.Primary} size={ControlSize.Sm}>Export</Button>}
+/>`,
+
+  33: `import { Badge, BadgeStyle, ControlSize, SectionHeader, SectionHeaderStyle } from 'consulting-ui';
+
+<SectionHeader
+  style={SectionHeaderStyle.Ruled}
+  eyebrow="Section 01"
+  title="Amortization & Cash Flow"
+  subtitle={
+    <>
+      <Badge style={BadgeStyle.Warning} size={ControlSize.Sm}>Pre-Closing</Badge>
+      <span>Target close: Q4 2026</span>
+    </>
+  }
+/>`,
+
+  34: `import { Checkbox, CheckboxStyle } from 'consulting-ui';
+
+<Checkbox
+  style={CheckboxStyle.Standard}
+  label="Include operating reserve"
+  description="Deduct 5% of gross revenue for capital maintenance."
+  defaultChecked
+/>
+<Checkbox
+  style={CheckboxStyle.Card}
+  label="Self-managed operations"
+  description="Waives 20% third-party management fee."
+/>`,
+
+  35: `import { ControlSize, Switch, SwitchStyle } from 'consulting-ui';
+
+<Switch
+  style={SwitchStyle.Standard}
+  label="Live market comps"
+  description="Override baseline ADR with external benchmark feed."
+  defaultChecked
+/>
+<Switch
+  style={SwitchStyle.Compact}
+  size={ControlSize.Sm}
+  label="Include closing costs"
+/>`,
+
+  36: `import { useState } from 'react';
+import { Button, ButtonStyle, ControlSize, Dialog, DialogStyle } from 'consulting-ui';
+
+export function DeleteScenarioDialog() {
+  const [open, setOpen] = useState(true);
+
+  return (
+    <Dialog
+      open={open}
+      onClose={() => setOpen(false)}
+      style={DialogStyle.Danger}
+      eyebrow="Confirmation Required"
+      title="Delete saved scenario?"
+      subtitle="All linked cashflow projections will be removed."
+      footer={
+        <>
+          <Button style={ButtonStyle.Quiet} size={ControlSize.Sm} onClick={() => setOpen(false)}>
+            Cancel
+          </Button>
+          <Button style={ButtonStyle.Danger} size={ControlSize.Sm}>
+            Delete
+          </Button>
+        </>
+      }
+    >
+      <p>Centered modal portal with Escape/backdrop dismissal, scroll lock, and focus restoration.</p>
+    </Dialog>
+  );
+}`,
 };
 
 export function buildLabSectionSnippet(

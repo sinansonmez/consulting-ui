@@ -71,6 +71,12 @@
   border-color: var(--mbb-warning-border);
 }
 
+.style_caution {
+  background-color: var(--mbb-caution-bg);
+  color: var(--mbb-caution-text);
+  border-color: var(--mbb-caution-border);
+}
+
 .style_negative {
   background-color: var(--mbb-negative-bg);
   color: var(--mbb-negative-text);

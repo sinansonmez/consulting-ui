@@ -1,0 +1,137 @@
+.root {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-family: var(--mbb-font-sans);
+  color: var(--mbb-text-primary);
+}
+
+.disabled {
+  opacity: 0.5;
+}
+
+.track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 2.5rem;
+  height: 1.38rem;
+  padding: 2px;
+  border: 1.5px solid var(--mbb-border-strong);
+  border-radius: var(--mbb-radius-control);
+  background-color: var(--mbb-bg-subtle);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--mbb-transition-fast),
+    border-color var(--mbb-transition-fast);
+}
+
+.track:disabled {
+  cursor: not-allowed;
+}
+
+.track:hover:not(:disabled) {
+  border-color: var(--mbb-accent);
+}
+
+.track:focus-visible {
+  outline: var(--mbb-focus-width) solid var(--mbb-focus-ring);
+  outline-offset: var(--mbb-focus-offset);
+}
+
+.checked .track {
+  background-color: var(--mbb-accent);
+  border-color: var(--mbb-accent);
+}
+
+.thumb {
+  width: 0.96rem;
+  height: 0.96rem;
+  border-radius: var(--mbb-radius-control);
+  background-color: var(--mbb-text-primary);
+  transition:
+    transform var(--mbb-transition-fast),
+    background-color var(--mbb-transition-fast);
+}
+
+.checked .thumb {
+  transform: translateX(1.12rem);
+  background-color: var(--mbb-text-on-accent);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--mbb-text-primary);
+  cursor: pointer;
+}
+
+.disabled .label {
+  cursor: not-allowed;
+}
+
+.description {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--mbb-text-muted);
+}
+
+/* Sizes */
+.size_sm .track {
+  width: 2.05rem;
+  height: 1.15rem;
+}
+
+.size_sm .thumb {
+  width: 0.76rem;
+  height: 0.76rem;
+}
+
+.size_sm.checked .thumb {
+  transform: translateX(0.9rem);
+}
+
+.size_sm .label {
+  font-size: 0.8125rem;
+}
+
+.size_lg .track {
+  width: 2.9rem;
+  height: 1.6rem;
+}
+
+.size_lg .thumb {
+  width: 1.16rem;
+  height: 1.16rem;
+}
+
+.size_lg.checked .thumb {
+  transform: translateX(1.3rem);
+}
+
+.size_lg .label {
+  font-size: 0.975rem;
+}
+
+/* ============================================================================
+   COMPACT — Inline toolbar / filter-bar toggle
+   ============================================================================ */
+.style_compact {
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.style_compact .label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--mbb-text-secondary);
+}

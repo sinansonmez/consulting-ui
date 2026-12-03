@@ -7,8 +7,8 @@ import styles from './Accordion.module.css';
 
 export interface AccordionItem {
   id: string;
-  title: string;
-  meta?: string;
+  title: ReactNode;
+  meta?: ReactNode;
   content: ReactNode;
   disabled?: boolean;
 }

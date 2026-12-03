@@ -17,7 +17,7 @@ export interface InputProps {
   value?: string;
   defaultValue?: string;
   onChange?: (nextValue: string) => void;
-  type?: 'text' | 'search' | 'email' | 'number';
+  type?: 'text' | 'search' | 'email' | 'number' | 'date' | 'month';
   prefix?: string;
   suffix?: string;
   searchable?: boolean;
@@ -26,6 +26,11 @@ export interface InputProps {
   required?: boolean;
   id?: string;
   name?: string;
+  min?: number | string;
+  max?: number | string;
+  step?: number | string;
+  ariaLabel?: string;
+  autoComplete?: string;
 }
 
 export function Input({
@@ -49,6 +54,11 @@ export function Input({
   required = false,
   id,
   name,
+  min,
+  max,
+  step,
+  ariaLabel,
+  autoComplete,
 }: InputProps) {
   const theme = useResolvedTheme(brand, surface);
   const generatedId = useId();
@@ -99,6 +109,11 @@ export function Input({
           placeholder={placeholder}
           disabled={disabled}
           required={required}
+          min={min}
+          max={max}
+          step={step}
+          autoComplete={autoComplete}
+          aria-label={ariaLabel}
           aria-invalid={Boolean(error) || undefined}
           aria-describedby={hasNote ? noteId : undefined}
           onChange={(event) => setCurrentValue(event.target.value)}

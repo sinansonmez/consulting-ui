@@ -1,0 +1,114 @@
+.root {
+  font-family: var(--mbb-font-sans);
+  color: var(--mbb-text-primary);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .inner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 48rem;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mbb-accent);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--mbb-font-display);
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  font-weight: var(--mbb-display-weight);
+  letter-spacing: var(--mbb-display-tracking);
+  line-height: 1.18;
+  color: inherit;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--mbb-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+   EDITORIAL — Light canvas with heavy bottom editorial rule
+   ============================================================================ */
+.style_editorial {
+  background-color: var(--mbb-bg-canvas);
+  padding-bottom: 1.35rem;
+  border-bottom: var(--mbb-rule-heavy) solid var(--mbb-border-strong);
+}
+
+.style_editorial[data-brand='bain'] {
+  padding-top: 1rem;
+  border-top: var(--mbb-rule-heavy) solid var(--mbb-accent);
+}
+
+/* ============================================================================
+   INVERSE — Full-bleed executive dark band with top brand accent rule
+   ============================================================================ */
+.style_inverse {
+  background-color: var(--mbb-bg-inverse);
+  color: var(--mbb-text-inverse);
+  padding: 1.65rem 1.75rem;
+  border-top: 4px solid var(--mbb-accent);
+  border-radius: var(--mbb-radius-card);
+}
+
+.style_inverse[data-surface='dark'] {
+  border-top-color: var(--mbb-border-strong);
+}
+
+.style_inverse .eyebrow {
+  color: var(--mbb-accent-secondary);
+}
+
+.style_inverse[data-brand='bain'] .eyebrow,
+.style_inverse[data-surface='dark'] .eyebrow {
+  color: var(--mbb-text-inverse);
+  opacity: 0.88;
+}
+
+.style_inverse .subtitle {
+  color: var(--mbb-text-inverse);
+  opacity: 0.82;
+}
+
+/* ============================================================================
+   MINIMAL — Quiet hairline separation
+   ============================================================================ */
+.style_minimal {
+  background-color: transparent;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--mbb-border);
+}

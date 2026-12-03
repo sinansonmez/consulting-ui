@@ -1,0 +1,142 @@
+.root {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-family: var(--mbb-font-sans);
+  color: var(--mbb-text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.controlWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.nativeInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1.5px solid var(--mbb-border-strong);
+  border-radius: var(--mbb-radius-input);
+  background-color: var(--mbb-bg-canvas);
+  color: var(--mbb-text-on-accent);
+  transition:
+    background-color var(--mbb-transition-fast),
+    border-color var(--mbb-transition-fast),
+    box-shadow var(--mbb-transition-fast);
+}
+
+[data-brand='bcg'] .box {
+  border-radius: 4px;
+}
+
+.root:hover:not(.disabled) .box {
+  border-color: var(--mbb-accent);
+}
+
+.nativeInput:focus-visible + .box {
+  outline: var(--mbb-focus-width) solid var(--mbb-focus-ring);
+  outline-offset: var(--mbb-focus-offset);
+}
+
+.checked .box {
+  background-color: var(--mbb-accent);
+  border-color: var(--mbb-accent);
+}
+
+.indeterminateMark {
+  display: block;
+  width: 0.58rem;
+  height: 2px;
+  background-color: currentColor;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--mbb-text-primary);
+}
+
+.description {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--mbb-text-muted);
+}
+
+/* Sizes */
+.size_sm .box {
+  width: 1rem;
+  height: 1rem;
+}
+
+.size_sm .label {
+  font-size: 0.8125rem;
+}
+
+.size_sm .description {
+  font-size: 0.75rem;
+}
+
+.size_lg .box {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.size_lg .label {
+  font-size: 0.975rem;
+}
+
+/* ============================================================================
+   CARD — Bordered selectable option tile
+   ============================================================================ */
+.style_card {
+  display: flex;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--mbb-border);
+  border-radius: var(--mbb-radius-card);
+  background-color: var(--mbb-bg-canvas);
+  transition:
+    background-color var(--mbb-transition-fast),
+    border-color var(--mbb-transition-fast);
+}
+
+.style_card:hover:not(.disabled) {
+  border-color: var(--mbb-accent);
+  background-color: var(--mbb-bg-surface);
+}
+
+.style_card.checked {
+  border-color: var(--mbb-accent);
+  background-color: var(--mbb-accent-soft);
+}

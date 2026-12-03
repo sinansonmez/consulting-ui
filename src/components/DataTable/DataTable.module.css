@@ -73,6 +73,10 @@
   flex-direction: row-reverse;
 }
 
+.sortCenter {
+  justify-content: center;
+}
+
 .bodyRow {
   border-bottom: 1px solid var(--mbb-border);
   transition: background-color var(--mbb-transition-fast);
@@ -82,6 +86,15 @@
   background-color: var(--mbb-bg-subtle);
 }
 
+.clickableRow {
+  cursor: pointer;
+}
+
+.clickableRow:focus-visible {
+  outline: var(--mbb-focus-width) solid var(--mbb-focus-ring);
+  outline-offset: -2px;
+}
+
 .highlightedRow {
   background-color: var(--mbb-accent-soft);
 }
@@ -89,6 +102,78 @@
 .highlightedRow .leadCell {
   color: var(--mbb-accent);
   font-weight: 700;
+}
+
+.expandedParentRow {
+  border-bottom-color: transparent;
+}
+
+.expandedRow {
+  border-bottom: 1px solid var(--mbb-border);
+  background-color: var(--mbb-bg-surface);
+}
+
+.expandedCell {
+  padding: 0.9rem 1rem 1rem 2.75rem;
+  font-size: 0.865rem;
+  color: var(--mbb-text-secondary);
+}
+
+.expandCol,
+.expandCell {
+  width: 2.25rem;
+  padding-inline: 0.35rem;
+  text-align: center;
+}
+
+.expandButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid transparent;
+  border-radius: var(--mbb-radius-control);
+  background: transparent;
+  color: var(--mbb-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--mbb-transition-fast),
+    border-color var(--mbb-transition-fast),
+    color var(--mbb-transition-fast);
+}
+
+.expandButton:hover {
+  background-color: var(--mbb-bg-surface);
+  border-color: var(--mbb-border);
+  color: var(--mbb-accent);
+}
+
+.expandButton:focus-visible {
+  outline: var(--mbb-focus-width) solid var(--mbb-focus-ring);
+  outline-offset: 2px;
+}
+
+.expandIcon {
+  display: inline-flex;
+  transition: transform var(--mbb-transition-fast);
+}
+
+.expandIconOpen {
+  transform: rotate(90deg);
+  color: var(--mbb-accent);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .td {
@@ -104,6 +189,10 @@
 
 .alignLeft {
   text-align: left;
+}
+
+.alignCenter {
+  text-align: center;
 }
 
 .alignRight {
